@@ -10,7 +10,7 @@ public class Cannon : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetMouseButtonDown(0)) // Detecta si se presiona el botón izquierdo del mous
+        if (Input.GetKeyDown(KeyCode.Space)) // Detecta si se presiona el botón izquierdo del mous
         {
             Shoot();
         }
@@ -24,5 +24,7 @@ public class Cannon : MonoBehaviour
         // Aplica fuerza a la bala para que se mueva
         Rigidbody rb = bullet.GetComponent<Rigidbody>();
         rb.velocity = firePoint.forward * bulletSpeed;
+
+        Destroy(bullet, 5f);
     }
 }
