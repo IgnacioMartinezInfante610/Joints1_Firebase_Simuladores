@@ -1,10 +1,12 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.Linq;
+using TMPro;
 
 public class ResultDisplay : MonoBehaviour
 {
-    public Text resultText; // Asigna este campo en el Inspector
+    public TextMeshProUGUI hitsText; // Asigna este campo en el Inspector
+    public TextMeshProUGUI missesText; // Asigna este campo en el Inspector
 
     void Start()
     {
@@ -14,20 +16,22 @@ public class ResultDisplay : MonoBehaviour
         int hits = shotDataList.Count(shot => shot.hitTarget);
         int misses = totalShots - hits;
 
-        string result = $"Total Shots: {totalShots}\nHits: {hits}\nMisses: {misses}\n";
+        string hitsResult = $"Total Shots: {totalShots}\nHits: {hits}\n";
+        string missesResult = $"Misses: {misses}\n";
 
-        result += "Hits:\n";
+        hitsResult += "Hits:\n";
         foreach (var shot in shotDataList.Where(shot => shot.hitTarget))
         {
-            result += $"Shot {shot.shotNumber}: X={shot.cannonRotationX}, Y={shot.cannonRotationY}\n";
+            hitsResult += $"Shot {shot.shotNumber}: X={shot.cannonRotationX}, Y={shot.cannonRotationY}\n";
         }
 
-        result += "Misses:\n";
+        missesResult += "Misses:\n";
         foreach (var shot in shotDataList.Where(shot => !shot.hitTarget))
         {
-            result += $"Shot {shot.shotNumber}: X={shot.cannonRotationX}, Y={shot.cannonRotationY}\n";
+            missesResult += $"Shot {shot.shotNumber}: X={shot.cannonRotationX}, Y={shot.cannonRotationY}\n";
         }
 
-        resultText.text = result;
+        hitsText.text = hitsResult;
+        missesText.text = missesResult;
     }
 }

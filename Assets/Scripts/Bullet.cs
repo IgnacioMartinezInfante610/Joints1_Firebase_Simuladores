@@ -13,8 +13,5 @@ public class Bullet : MonoBehaviour
             ShotData lastShot = SimulationData.Instance.shotDataList[SimulationData.Instance.shotDataList.Count - 1];
             lastShot.hitTarget = true;
         }
-
-        // Destruir la bala después de la colisión
-        Destroy(gameObject, 5f);
     }
 }
