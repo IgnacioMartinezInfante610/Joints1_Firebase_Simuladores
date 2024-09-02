@@ -5,10 +5,10 @@ using UnityEngine.UI;
 
 public class CannonController : MonoBehaviour
 {
-    public Slider horizontalSlider; // Slider para movimiento horizontal
-    public Slider verticalSlider; // Slider para movimiento vertical
-    public Transform cannonBase; // Parte del cañón que rota horizontalmente
-    public Transform cannonBarrel; // Parte del cañón que rota verticalmente
+    public Slider horizontalSlider; 
+    public Slider verticalSlider; 
+    public Transform cannonBase; 
+    public Transform cannonBarrel; 
 
     void Update()
     {

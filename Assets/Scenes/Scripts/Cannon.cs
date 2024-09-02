@@ -4,13 +4,13 @@ using UnityEngine;
 
 public class Cannon : MonoBehaviour
 {
-    public GameObject bulletPrefab; // Prefab de la bala
-    public Transform firePoint; // Punto de origen del disparo
-    public float bulletSpeed = 20f; // Velocidad de la bala
+    public GameObject bulletPrefab; 
+    public Transform firePoint; 
+    public float bulletSpeed = 20f; 
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space)) // Detecta si se presiona el botón izquierdo del mous
+        if (Input.GetKeyDown(KeyCode.Space)) 
         {
             Shoot();
         }
