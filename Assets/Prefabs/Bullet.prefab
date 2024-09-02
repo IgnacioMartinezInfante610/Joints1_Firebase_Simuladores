@@ -13,8 +13,9 @@ GameObject:
   - component: {fileID: 1396730622401558155}
   - component: {fileID: 6580891451941566614}
   - component: {fileID: 1187075791033481294}
+  - component: {fileID: -6897677559176240474}
   m_Layer: 0
-  m_Name: Sphere
+  m_Name: Bullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -133,3 +134,16 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &-6897677559176240474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5807649665178039498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eae6f0ce0840a494cbb2e9b528a93812, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shotData: {fileID: 0}

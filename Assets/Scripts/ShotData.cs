@@ -1,11 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
-public class ShotData : MonoBehaviour
+[System.Serializable]
+public class ShotData
 {
-    public int shotNumber;
+    public float cannonRotationX;
+    public float cannonRotationY;
     public bool hitTarget;
-    public float rotationX;
-    public float rotationY;
+    public int shotNumber; // Añadido para identificar el número de disparo
 }

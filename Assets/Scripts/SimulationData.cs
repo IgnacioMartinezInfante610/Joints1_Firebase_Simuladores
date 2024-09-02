@@ -6,7 +6,7 @@ public class SimulationData : MonoBehaviour
 {
     public static SimulationData Instance;
 
-    public List<ShotData> shotDataList;
+    public List<ShotData> shotDataList = new List<ShotData>();
 
     void Awake()
     {
@@ -21,3 +21,5 @@ public class SimulationData : MonoBehaviour
         }
     }
 }
+
+

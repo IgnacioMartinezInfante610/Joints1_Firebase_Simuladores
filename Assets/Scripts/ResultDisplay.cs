@@ -19,13 +19,13 @@ public class ResultDisplay : MonoBehaviour
         result += "Hits:\n";
         foreach (var shot in shotDataList.Where(shot => shot.hitTarget))
         {
-            result += $"Shot {shot.shotNumber}: X={shot.rotationX}, Y={shot.rotationY}\n";
+            result += $"Shot {shot.shotNumber}: X={shot.cannonRotationX}, Y={shot.cannonRotationY}\n";
         }
 
         result += "Misses:\n";
         foreach (var shot in shotDataList.Where(shot => !shot.hitTarget))
         {
-            result += $"Shot {shot.shotNumber}: X={shot.rotationX}, Y={shot.rotationY}\n";
+            result += $"Shot {shot.shotNumber}: X={shot.cannonRotationX}, Y={shot.cannonRotationY}\n";
         }
 
         resultText.text = result;

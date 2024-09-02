@@ -8,7 +8,7 @@ public class Cannon : MonoBehaviour
     public GameObject bulletPrefab;
     public Transform firePoint;
     public float bulletSpeed = 20f;
-    public List<ShotData> shotDataList = new List<ShotData>(); // Lista para almacenar datos de disparo
+
     private int shotCount = 0;
 
     void Update()
@@ -17,8 +17,7 @@ public class Cannon : MonoBehaviour
         {
             Shoot();
         }
-
-        if (Input.GetKeyDown(KeyCode.Q)) // Finalizar la simulación
+        if (Input.GetKeyDown(KeyCode.Q))
         {
             EndSimulation();
         }
@@ -26,29 +25,30 @@ public class Cannon : MonoBehaviour
 
     void Shoot()
     {
-        shotCount++;
+        // Instancia la bala en el punto de disparo
         GameObject bullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+
+        // Aplica fuerza a la bala para que se mueva
         Rigidbody rb = bullet.GetComponent<Rigidbody>();
         rb.velocity = firePoint.forward * bulletSpeed;
+
+        // Agrega los datos del disparo a la lista en SimulationData
+        ShotData newShotData = new ShotData
+        {
+            cannonRotationX = firePoint.rotation.eulerAngles.x,
+            cannonRotationY = firePoint.rotation.eulerAngles.y,
+            hitTarget = false, // Por ahora, se marca como no acertado
+            shotNumber = ++shotCount
+        };
+
+        // Agrega el dato a la lista
+        SimulationData.Instance.shotDataList.Add(newShotData);
+
         Destroy(bullet, 5f);
-
-        // Almacenar la información del disparo
-        ShotData shotData = new ShotData();
-        shotData.shotNumber = shotCount;
-        shotData.hitTarget = false; // Por defecto, el disparo no impacta
-        shotData.rotationX = firePoint.eulerAngles.x;
-        shotData.rotationY = firePoint.eulerAngles.y;
-        shotDataList.Add(shotData);
-
-        // Pasar la información de impacto a la bala
-        bullet.GetComponent<Bullet>().shotData = shotData;
     }
 
     void EndSimulation()
     {
-        // Guardar los datos de disparo en alguna clase que persista en la siguiente escena
-        SimulationData.Instance.shotDataList = shotDataList;
-
         // Cambiar a la escena de resultados
         UnityEngine.SceneManagement.SceneManager.LoadScene("ResultScene");
     }

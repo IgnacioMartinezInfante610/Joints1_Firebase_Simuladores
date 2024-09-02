@@ -4,13 +4,17 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    public ShotData shotData;
-
     void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Target")) // Asegúrate de que tus blancos tengan la etiqueta "Target"
+        // Verifica si la bala impactó un objetivo
+        if (collision.gameObject.CompareTag("Target"))
         {
-            shotData.hitTarget = true; // Marcar el disparo como exitoso
+            // Encuentra el último ShotData registrado y actualiza el estado de hitTarget
+            ShotData lastShot = SimulationData.Instance.shotDataList[SimulationData.Instance.shotDataList.Count - 1];
+            lastShot.hitTarget = true;
         }
+
+        // Destruir la bala después de la colisión
+        Destroy(gameObject, 5f);
     }
 }
