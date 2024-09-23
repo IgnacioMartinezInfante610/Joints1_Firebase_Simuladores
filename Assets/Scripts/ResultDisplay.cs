@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Linq;
 using TMPro;
+using System.Collections.Generic;
 
 public class ResultDisplay : MonoBehaviour
 {
@@ -10,7 +11,8 @@ public class ResultDisplay : MonoBehaviour
 
     void Start()
     {
-        var shotDataList = SimulationData.Instance.shotDataList;
+        // Recuperamos la lista desde SimulationData
+        List<DataTraker.ShotData> shotDataList = SimulationData.Instance.shotDataList;
 
         int totalShots = shotDataList.Count;
         int hits = shotDataList.Count(shot => shot.hitTarget);
@@ -33,5 +35,17 @@ public class ResultDisplay : MonoBehaviour
 
         hitsText.text = hitsResult;
         missesText.text = missesResult;
+
+        DataTraker dataTraker = FindObjectOfType<DataTraker>();
+
+        if (dataTraker != null)
+        {
+            // Enviar los datos a Firebase
+            dataTraker.SendSimulationData(shotDataList);
+        }
+        else
+        {
+            Debug.LogError("DataTraker no encontrado en la escena.");
+        }
     }
 }

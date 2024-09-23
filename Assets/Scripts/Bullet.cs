@@ -10,8 +10,17 @@ public class Bullet : MonoBehaviour
         if (collision.gameObject.CompareTag("Target"))
         {
             // Encuentra el último ShotData registrado y actualiza el estado de hitTarget
-            ShotData lastShot = SimulationData.Instance.shotDataList[SimulationData.Instance.shotDataList.Count - 1];
-            lastShot.hitTarget = true;
+            List<DataTraker.ShotData> shotDataList = SimulationData.Instance.shotDataList;
+
+            if (shotDataList != null && shotDataList.Count > 0)
+            {
+                DataTraker.ShotData lastShot = shotDataList[shotDataList.Count - 1];
+                lastShot.hitTarget = true;
+            }
+            else
+            {
+                Debug.LogError("shotDataList está vacío o es null");
+            }
         }
     }
 }

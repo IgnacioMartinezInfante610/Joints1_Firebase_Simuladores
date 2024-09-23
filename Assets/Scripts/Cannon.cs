@@ -33,7 +33,7 @@ public class Cannon : MonoBehaviour
         rb.velocity = firePoint.forward * bulletSpeed;
 
         // Agrega los datos del disparo a la lista en SimulationData
-        ShotData newShotData = new ShotData
+        DataTraker.ShotData newShotData = new DataTraker.ShotData
         {
             cannonRotationX = firePoint.rotation.eulerAngles.x,
             cannonRotationY = firePoint.rotation.eulerAngles.y,
