@@ -6,8 +6,8 @@ using System.Collections.Generic;
 
 public class ResultDisplay : MonoBehaviour
 {
-    public TextMeshProUGUI hitsText; // Asigna este campo en el Inspector
-    public TextMeshProUGUI missesText; // Asigna este campo en el Inspector
+    public TextMeshProUGUI hitsText;  
+    public TextMeshProUGUI missesText;  
 
     void Start()
     {
